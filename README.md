@@ -7,25 +7,28 @@
 ## Current milestone
 
 - Android-first native application using Kotlin and Jetpack Compose.
-- LIA dashboard shell with Dashboard, Akademi, Studio, and Pengaturan sections.
+- Single-activity, single-module project shape.
+- LIA dashboard shell with Beranda, Akademi, Studio, and Setelan sections.
 - Light and dark appearance switch.
 - FREE-FIRST: no paid API, no mandatory cloud, and no deployment configuration.
-- Offline-capable UI foundation; no network dependency is introduced in this milestone.
+- No runtime network permission or network dependency in this milestone.
 
 ## Repository layout
 
 - `app/` — Android application source.
 - `docs/PRODUCT_OVERVIEW.md` — first product scope and experience.
 - `docs/ARCHITECTURE.md` — technical foundation and current boundaries.
+- `docs/GAIS_IMPORT_CHECKLIST.md` — preparation for Google AI Studio import.
 
-## Build prerequisites
+## Build configuration
 
-- Android Studio with Android SDK Platform 35.
-- JDK 17.
-- Gradle 8.9 or compatible wrapper.
-- Internet may be needed once to resolve the Android Gradle Plugin and Maven dependencies.
+- Android Gradle Plugin: 8.7.3.
+- Gradle: 8.9.
+- Kotlin: 2.0.21.
+- JDK: 17.
+- Android SDK: compile/target 35; minimum 26.
 
-Open this repository as a Gradle project in Android Studio. The Gradle wrapper is intentionally not committed in this first source-only foundation; it should be generated/validated in the Android build environment before a device build is declared successful.
+The Gradle Wrapper scripts and wrapper JAR are not included yet. Use Google AI Studio's Android Build import workflow or generate the wrapper in a compatible Android development environment before running a command-line build. A successful Gradle build has not yet been recorded.
 
 ## Current limitations
 
@@ -35,6 +38,7 @@ This is a first application shell, not the complete LYCEUM world simulation. It 
 
 - [x] Dedicated feature branch created.
 - [x] Initial Android app source foundation.
+- [x] Basic project hygiene and import notes.
 - [ ] Gradle build and emulator/device verification.
 - [ ] CEO review before any merge to `main`.
 
