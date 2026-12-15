@@ -16,9 +16,16 @@ data class AccessDecision(
 /**
  * Authorization boundary. Concrete policy and identity providers are injected
  * by a later, separately reviewed implementation.
+ *
+ * This is a regular interface because Kotlin SAM interfaces cannot declare
+ * default values on their abstract method parameters.
  */
-fun interface AccessPolicy {
-    fun evaluate(principal: Principal?, permission: Permission, resourceId: String? = null): AccessDecision
+interface AccessPolicy {
+    fun evaluate(
+        principal: Principal?,
+        permission: Permission,
+        resourceId: String? = null,
+    ): AccessDecision
 }
 
 /** Safe baseline: unauthenticated or unconfigured access is always denied. */
