@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import id.lyceum.ix.platform.api.PlatformResult
+import id.lyceum.ix.platform.storage.DataStoreKeyValueStore
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.darkColorScheme
 
@@ -71,8 +75,25 @@ private enum class LiaSection(val label: String) {
 
 @Composable
 private fun LiaApp() {
+    val context = LocalContext.current
+    val storage = remember(context) { DataStoreKeyValueStore(context) }
     var darkMode by remember { mutableStateOf(false) }
+    var themeLoaded by remember { mutableStateOf(false) }
     var selectedSection by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(storage) {
+        when (val result = storage.read("ui", "dark_mode")) {
+            is PlatformResult.Success -> darkMode = result.value == "true"
+            is PlatformResult.Failure -> Unit
+        }
+        themeLoaded = true
+    }
+
+    LaunchedEffect(storage, darkMode, themeLoaded) {
+        if (themeLoaded) {
+            storage.write("ui", "dark_mode", darkMode.toString())
+        }
+    }
 
     val colors = if (darkMode) {
         darkColorScheme(

@@ -4,7 +4,7 @@
 
 Import the existing Android source project from the GitHub branch:
 
-`feat/lia-android-foundation`
+`feat/android-native-foundation`
 
 Repository: `wildanarwani8-oss/Lyceum-IX-Imperial-Studio`
 
@@ -30,7 +30,7 @@ Repository: `wildanarwani8-oss/Lyceum-IX-Imperial-Studio`
 3. Check navigation: Beranda, Akademi, Studio, Setelan.
 4. Switch light/dark mode.
 5. Check build output for dependency, Gradle, or Kotlin errors.
-6. Do not sync AI Studio changes back to GitHub until reviewing the file diff and confirming the target is still `feat/lia-android-foundation`.
+6. Do not sync AI Studio changes back to GitHub until reviewing the file diff and confirming the target is still `feat/android-native-foundation`.
 
 ## Important platform notes
 
