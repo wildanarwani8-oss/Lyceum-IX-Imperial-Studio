@@ -22,9 +22,9 @@
 
 ## Build configuration
 
-- Android Gradle Plugin: 8.7.3.
-- Gradle: 8.9.
-- Kotlin: 2.0.21.
+- Android Gradle Plugin: 8.6.1.
+- Gradle: 8.7.
+- Kotlin: 2.1.0.
 - JDK: 17.
 - Android SDK: compile/target 35; minimum 26.
 
