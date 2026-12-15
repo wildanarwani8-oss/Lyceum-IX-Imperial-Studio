@@ -3,11 +3,11 @@
 ## Application shape
 
 - Platform: native Android.
-- Language: Kotlin 2.0.21.
+- Language: Kotlin 2.1.0.
 - UI: Jetpack Compose + Material 3.
 - Package: `id.lyceum.ix`.
-- Android Gradle Plugin: 8.7.3.
-- Gradle: 8.9.
+- Android Gradle Plugin: 8.6.1.
+- Gradle: 8.7.
 - Minimum Android API: 26.
 - Compile/target API: 35.
 - Java target: 17.
@@ -31,6 +31,7 @@ This is intentionally a small single-module starting point. Google AI Studio's A
 
 ## Build readiness
 
+- Android Gradle Plugin 8.6.1, Gradle 8.7, Kotlin Gradle Plugin 2.1.0, and JDK 17 are selected to align Android API 35 support with the Kotlin/Gradle compatibility range.
 - Gradle Wrapper scripts and JAR are not present yet.
 - Gradle build/sync has not been executed in this environment.
 - A compatible Android build environment must resolve dependencies and run `assembleDebug` before this project can be labelled build-verified.
