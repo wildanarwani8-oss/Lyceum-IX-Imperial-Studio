@@ -1,20 +1,13 @@
-# Gradle
-.gradle/
-build/
-**/build/
+# Dependencies
+node_modules/
 
-# Android
-local.properties
-*.iml
-.idea/
-captures/
-.externalNativeBuild/
-.cxx/
+# Build output
+dist/
 
-# Signing / secrets
-*.jks
-*.keystore
-secrets.properties
+# Environment
+.env
+.env.local
+.env.*.local
 
 # OS
 .DS_Store

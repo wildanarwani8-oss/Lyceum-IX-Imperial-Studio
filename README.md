@@ -1,45 +1,25 @@
 # LYCEUM | IX FABER LUDENS Renaissance
 
-**LIA — Main Interface** is the first Android application foundation for LYCEUM | IX FABER LUDENS Renaissance.
+**LIA — Main Interface** is the React + TypeScript web application for LYCEUM | IX FABER LUDENS Renaissance, rewritten from the original Android Jetpack Compose foundation.
 
 > Kami tidak sekadar menciptakan. Kami merancang karya yang bermakna.
 
-## Current milestone
+## Features
 
-- Android-first native application using Kotlin and Jetpack Compose.
-- Single-activity, single-module project shape.
-- LIA dashboard shell with Beranda, Akademi, Studio, and Setelan sections.
-- Light and dark appearance switch.
-- FREE-FIRST: no paid API, no mandatory cloud, and no deployment configuration.
-- No runtime network permission or network dependency in this milestone.
+- **Four-section navigation (`Beranda`, `Akademi`, `Studio`, `Setelan`)**: Responsive top navigation bar on desktop and fixed bottom navigation bar on mobile.
+- **Beranda (`DashboardContent`)**: Welcome header, `AINUN CORE` card, quick-access cards for `Akademi` and `Studio`, and `Status fondasi` overview.
+- **Akademi & Studio (`SectionPlaceholder`)**: Foundation module views preserving the original scope.
+- **Setelan (`SettingsContent`)**: Light (`#F3F6FC` / `#243B63`) and dark (`#101827` / `#9DB9E8`) appearance toggle with restrained gold (`#C5A66A`) accents and `localStorage` preference persistence.
 
-## Repository layout
+## Tech Stack
 
-- `app/` — Android application source.
-- `docs/PRODUCT_OVERVIEW.md` — first product scope and experience.
-- `docs/ARCHITECTURE.md` — technical foundation and current boundaries.
-- `docs/GAIS_IMPORT_CHECKLIST.md` — preparation for Google AI Studio import.
+- React 19 + TypeScript
+- Vite 6 (dev server on port `3000`)
+- Tailwind CSS v4
+- Lucide React icons
 
-## Build configuration
+## Scripts
 
-- Android Gradle Plugin: 8.6.1.
-- Gradle: 8.7.
-- Kotlin: 2.1.0.
-- JDK: 17.
-- Android SDK: compile/target 35; minimum 26.
-
-The Gradle Wrapper scripts and wrapper JAR are not included yet. Use Google AI Studio's Android Build import workflow or generate the wrapper in a compatible Android development environment before running a command-line build. A successful Gradle build has not yet been recorded.
-
-## Current limitations
-
-This is a first application shell, not the complete LYCEUM world simulation. It does not yet include account login, cloud sync, AI provider integration, character simulation, or persistent user data. Those capabilities require separate design and approval.
-
-## Development status
-
-- [x] Dedicated feature branch created.
-- [x] Initial Android app source foundation.
-- [x] Basic project hygiene and import notes.
-- [ ] Gradle build and emulator/device verification.
-- [ ] CEO review before any merge to `main`.
-
-All work for this milestone is isolated on `feat/lia-android-foundation`.
+- `npm run dev` — Start development server on `0.0.0.0:3000`
+- `npm run build` — Type-check and build production bundle
+- `npm run lint` — Run ESLint and TypeScript checks
