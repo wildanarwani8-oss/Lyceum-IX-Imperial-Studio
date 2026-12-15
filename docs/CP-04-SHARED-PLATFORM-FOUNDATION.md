@@ -36,4 +36,4 @@ CP-04 establishes stable, provider-neutral contracts inside the existing Android
 
 ## Validation
 
-A GitHub Actions Android CI workflow is added to generate the Gradle wrapper in CI, run unit tests and assemble the debug APK. The workflow result must be checked before this checkpoint is marked build-verified.
+GitHub Actions runs Android unit tests and assembles the debug APK using the provisioned Gradle distribution. The workflow result must be checked before this checkpoint is marked build-verified.
