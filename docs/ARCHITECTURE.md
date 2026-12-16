@@ -39,5 +39,5 @@ This checkpoint creates persistence foundations only. It does not yet implement 
 
 ## Safety boundaries
 - Active work branch: `feat/android-native-foundation`.
-- Do not change `main), merge, or deploy without separate explicit CEO approval.
+- Do not change `main`, merge, or deploy without separate explicit CEO approval.
 - Do not add credentials, API keys, or secrets to source control.
