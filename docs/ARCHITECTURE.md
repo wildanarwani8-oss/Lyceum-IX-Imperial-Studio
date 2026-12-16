@@ -1,7 +1,6 @@
-# LIA — Initial Architecture
+# LYCEUM | IX — Initial Android Architecture
 
 ## Application shape
-
 - Platform: native Android.
 - Language: Kotlin 2.1.0.
 - UI: Jetpack Compose + Material 3.
@@ -11,43 +10,34 @@
 - Minimum Android API: 26.
 - Compile/target API: 35.
 - Java target: 17.
-- Project shape: one application module and one launcher activity.
+- Project shape: one Android application module and one launcher activity.
 
-## Layers in this first milestone
-
+## Application layers
 - Presentation: Compose screens and navigation state in `MainActivity.kt`.
 - Platform entry: Android manifest and activity.
-- Local settings persistence: Android Preferences DataStore behind the `KeyValueStore` contract.
-
-This is intentionally a small single-module starting point. Google AI Studio's Android workflow currently supports single-activity, single-module Kotlin/Compose projects; this shape keeps the first import aligned with that constraint.
+- Preferences: Preferences DataStore for small settings such as light/dark appearance.
+- Structured local data: Room database `lyceum_local.db`.
+- Akademi persistence: material, learning progress, and note entities with `AcademyDao`.
+- Studio persistence: project and draft entities with `StudioDao`.
+- Database access is exposed through suspend DAO operations and Kotlin Flow observation.
 
 ## Offline and cost policy
+- The app has no network permission or runtime network dependency.
+- No backend, hosted database, paid API, analytics SDK, authentication, or cloud deployment is configured.
+- All Akademi and Studio records are stored locally on the device.
+- Theme selection remains persisted through Preferences DataStore.
+- No destructive Room migration fallback is configured. Add and test explicit migrations before changing the database schema.
+- Build tools and Maven artifacts may need to be downloaded during development; this is a development-tool requirement, not a paid runtime service.
 
-- The app shell has no network permission and no runtime network dependency.
-- No backend, hosted database, paid API, analytics SDK, or cloud deployment is configured.
-- Theme selection is restored and saved through Preferences DataStore. Selected navigation tab remains in-memory.
-- Build tools and Maven artifacts may need to be downloaded during the initial development build. That is a development-tool requirement, not a paid runtime service.
-- Gradle parallel execution is disabled and worker count is capped to keep local build resource use modest.
+## Build configuration
+- Android Gradle Plugin 8.6.1, Gradle 8.7, Kotlin Gradle Plugin 2.1.0, and JDK 17.
+- Room 2.6.1 with KSP 2.1.0-1.0.29.
+- Gradle parallel execution is disabled and worker count is capped to keep development resource use modest.
 
-## Build readiness
-
-- Android Gradle Plugin 8.6.1, Gradle 8.7, Kotlin Gradle Plugin 2.1.0, and JDK 17 are selected to align Android API 35 support with the Kotlin/Gradle compatibility range.
-- Gradle Wrapper scripts and JAR are committed at the repository root.
-- GitHub Actions validates the wrapper, unit tests, and debug APK build; local/device verification remains separate.
-- A compatible Android build environment must resolve dependencies and run `assembleDebug` before this project can be labelled build-verified.
-
-## Next technical checkpoints
-
-1. Confirm GitHub Actions passes using the committed Gradle Wrapper.
-2. Import the feature branch into Google AI Studio only after CI verification.
-3. Confirm the project is recognized as Android/Kotlin/Jetpack Compose, not a web app.
-4. Resolve any compile errors surfaced by CI or the Android preview.
-5. Test layout and persisted theme on a phone-sized emulator and Redmi 13C.
-6. Only then plan local data persistence and the offline/online sync boundary.
-7. Keep any cloud provider optional and subject to a separate FREE-FIRST review.
+## CP-07A boundary
+This checkpoint creates persistence foundations only. It does not yet implement Akademi or Studio user screens, content authoring flows, sample libraries, quizzes, project editing UI, AINUN integration, cloud sync, or living-world simulation.
 
 ## Safety boundaries
-
-- Work on `feat/lia-android-foundation`.
-- Do not push changes to `main` or merge without explicit CEO approval.
+- Active work branch: `feat/android-native-foundation`.
+- Do not change `main), merge, or deploy without separate explicit CEO approval.
 - Do not add credentials, API keys, or secrets to source control.
