@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import id.lyceum.ix.platform.api.PlatformResult
 import id.lyceum.ix.platform.storage.DataStoreKeyValueStore
+import id.lyceum.ix.studio.presentation.StudioWorkspaceScreen
 import id.lyceum.ix.world.WorldScreen
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -155,8 +156,10 @@ private fun LiaApp() {
                     LiaSection.Akademi -> SectionPlaceholder(
                         padding, "Akademi", "Ruang belajar dan pengembangan pengetahuan."
                     )
-                    LiaSection.Studio -> SectionPlaceholder(
-                        padding, "Studio Kreatif", "Ruang untuk merancang karya yang bermakna."
+                    LiaSection.Studio -> StudioWorkspaceScreen(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding)
                     )
                     LiaSection.Pengaturan -> SettingsContent(
                         padding, darkMode, onToggleTheme = { darkMode = !darkMode }
@@ -204,33 +207,6 @@ private fun DashboardContent(padding: PaddingValues) {
             .fillMaxSize()
             .padding(padding)
     )
-}
-
-@Composable
-private fun FeatureCard(
-    modifier: Modifier = Modifier,
-    symbol: String,
-    title: String,
-    subtitle: String
-) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        shape = RoundedCornerShape(20.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(symbol, fontSize = 26.sp)
-            Text(title, fontWeight = FontWeight.Bold)
-            Text(
-                subtitle,
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
-            )
-        }
-    }
 }
 
 @Composable
