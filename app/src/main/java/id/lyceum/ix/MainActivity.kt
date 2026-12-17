@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import id.lyceum.ix.platform.api.PlatformResult
 import id.lyceum.ix.platform.storage.DataStoreKeyValueStore
+import id.lyceum.ix.world.WorldScreen
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.darkColorScheme
 
@@ -198,101 +199,11 @@ private fun LiaTopBar(darkMode: Boolean, onToggleTheme: () -> Unit) {
 
 @Composable
 private fun DashboardContent(padding: PaddingValues) {
-    LazyColumn(
+    WorldScreen(
         modifier = Modifier
             .fillMaxSize()
-            .padding(padding),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(
-                    "Salam, selamat datang.",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    "Pusat kendali dan ruang berkarya LYCEUM.",
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.68f)
-                )
-            }
-        }
-        item {
-            Card(
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = ImperialBlue)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(22.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(42.dp)
-                                .background(Color.White.copy(alpha = 0.14f), CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("IX", color = Color.White, fontWeight = FontWeight.Black)
-                        }
-                        Spacer(Modifier.size(12.dp))
-                        Column {
-                            Text("AINUN CORE", color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("Pusat kecerdasan LYCEUM", color = Color.White.copy(alpha = 0.72f), fontSize = 12.sp)
-                        }
-                    }
-                    Text(
-                        "Kami tidak sekadar menciptakan.\nKami merancang karya yang bermakna.",
-                        color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        "Fondasi aplikasi LIA • Versi 0.1.0",
-                        color = Color.White.copy(alpha = 0.7f),
-                        fontSize = 11.sp
-                    )
-                }
-            }
-        }
-        item {
-            Text("Ruang utama", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FeatureCard(
-                    modifier = Modifier.weight(1f),
-                    symbol = "🏛️",
-                    title = "Akademi",
-                    subtitle = "Belajar & pengetahuan"
-                )
-                FeatureCard(
-                    modifier = Modifier.weight(1f),
-                    symbol = "🎨",
-                    title = "Studio",
-                    subtitle = "Karya & kreativitas"
-                )
-            }
-        }
-        item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(20.dp)
-            ) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Status fondasi", fontWeight = FontWeight.Bold)
-                    Text(
-                        "Antarmuka awal telah disiapkan. Fitur akun, sinkronisasi, dan simulasi dunia akan dirancang pada tahap berikutnya.",
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-        }
-    }
+            .padding(padding)
+    )
 }
 
 @Composable
